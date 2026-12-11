@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research problem statements</title>
+<meta name="claude:search" content="A student-facing catalogue of 42 research problem statements grouped by research area, with search and area filters. Students pick up to three statements in order of preference and send them to the guide as an email draft. Navy and gold catalogue styling with numbered statement cards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a clear notice to students — plain, fair, inviting
+   IDEA: a printed project catalogue with numbered entries and an order slip at the side
+   PICTURE: the catalogue itself, filterable by area, with the preference slip
+   COLOUR and TYPE: navy #0D2147 + gold #C9A84C on white (department design system); Carlito
+   LAYOUT: navy header with rules; catalogue left, preference slip right (stacks on phones) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1228);--ink:light-dark(#101828,#e9edf6);--mute:light-dark(#566079,#a9b3c8);--navy:#0D2147;--gold:#C9A84C;--line:light-dark(#dfe3ec,#26314f);--soft:light-dark(#f4f6fa,#111b36);--card:light-dark(#ffffff,#0f1832);--acc:light-dark(#0D2147,#C9A84C)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Carlito,Calibri,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance}
+.band{padding:clamp(20px,3vw,40px) max(4vw,14px)}.wrap{max-width:1240px;margin:0 auto}
+button,select,input{font:inherit;font-size:16px}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--navy);color:#fff}
+header .k{color:var(--gold);font-weight:700;font-size:15px;margin-bottom:8px}
+header h1{font-size:clamp(28px,4.2vw,46px)}
+header p{color:#c9d2e6;max-width:72ch;margin:12px 0 0}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:20px}
+.rules div{border-left:3px solid var(--gold);padding-left:12px;font-size:15.5px;color:#dfe5f2}.rules b{display:block;color:#fff}
+</style>
+<header class="band"><div class="wrap">
+ <div class="k">Department of EEE · PSG iTech · II EEE · Even semester 2026–27</div>
+ <h1>Research problem statements — choose three</h1>
+ <p>42 problem statements from the EEE and ICE faculty, grouped by research area. Read them as a team, pick three in order of preference, and send them to your guide. Your faculty mentor is announced after allocation.</p>
+ <div class="rules">
+  <div><b>1 · Discuss as a team</b>Choose by interest and the skills you want to build, not by what looks easy.</div>
+  <div><b>2 · Pick three, in order</b>Tick up to three statements. Move them up or down to set your order.</div>
+  <div><b>3 · Leader sends once</b>Only the team leader sends the preferences, using the button on this page.</div>
+  <div><b>4 · Fair allocation</b>A random draw sets the order teams are served. Each team gets its highest choice still free. One team per statement.</div>
+ </div>
+</div></header>
+
+<style>
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+@media(max-width:900px){.lay{grid-template-columns:minmax(0,1fr)}.slip{order:-1}}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.tools input{flex:1 1 260px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.chip{min-height:38px;padding:6px 12px;border-radius:20px;border:1px solid var(--gold);background:transparent;color:var(--ink);cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{background:var(--gold);color:#0D2147;font-weight:700}
+.dom{margin:22px 0 10px;font-size:21px;color:var(--acc);border-bottom:2px solid var(--gold);padding-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.ps{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--card);display:flex;flex-direction:column;gap:8px}
+.ps.on{border:2px solid var(--gold);background:light-dark(#fbf6e8,#1a1a10)}
+.ps .id{font-weight:700;color:var(--acc);font-size:15px}.ps .tt{font-size:16.5px;line-height:1.35}
+.ps .nt{font-size:14px;color:var(--mute)}
+.ps button{align-self:flex-start;min-height:40px;padding:6px 14px;border-radius:8px;border:2px solid var(--navy);background:transparent;color:var(--ink);cursor:pointer;font-size:15px}
+.ps.on button{background:var(--navy);color:#fff}
+.empty{color:var(--mute)}
+</style>
+<main class="band"><div class="wrap lay">
+ <section aria-label="Problem statements">
+  <div class="tools"><input id="q" placeholder="Search titles, e.g. battery, drone, Kalman" aria-label="Search problem statements"></div>
+  <div class="chips" id="chips" role="group" aria-label="Filter by research area"></div>
+  <div id="list"></div>
+ </section>
+
+ <style>
+ .slip{position:sticky;top:14px;border:2px solid var(--navy);border-radius:14px;padding:16px 18px;background:var(--card)}
+ @media(max-width:900px){.slip{position:static}}
+ .slip h2{font-size:22px;color:var(--acc)}
+ .slip label{display:block;font-size:14px;color:var(--mute);margin-top:12px}
+ .slip select{width:100%;min-height:44px;margin-top:4px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+ .slip ol{padding:0;margin:12px 0;list-style:none;counter-reset:p}
+ .slip li{counter-increment:p;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+ .slip li::before{content:counter(p);font-weight:700;color:#0D2147;background:var(--gold);border-radius:50%;width:26px;height:26px;display:grid;place-items:center}
+ .mv{display:flex;gap:4px}.mv button{min-width:34px;min-height:34px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--ink);cursor:pointer}
+ .send{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:8px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;margin-top:10px}
+ .send[aria-disabled=true]{opacity:.45;pointer-events:none}
+ .cp{width:100%;min-height:42px;margin-top:8px;border:2px solid var(--gold);border-radius:8px;background:transparent;color:var(--ink);cursor:pointer}
+ .slip .n{font-size:14px;color:var(--mute);margin-top:8px}
+ </style>
+ <aside class="slip" aria-label="Your preferences">
+  <h2>Your team's preferences</h2>
+  <label>Team number<select id="team"><option value="">Select your team</option></select></label>
+  <ol id="picks"></ol>
+  <p class="n" id="hint"></p>
+  <a class="send" id="send" aria-disabled="true">Send to guide (opens Gmail draft)</a>
+  <button class="cp" id="copy">Copy as text</button>
+  <p class="n">Mail goes to ravikrishna@psgitech.ac.in. Nothing is sent until you press Send in Gmail. The latest mail from your leader counts.</p>
+ </aside>
+</div></main>
+
+<footer class="band" style="background:var(--soft);font-size:15px;color:var(--mute)"><div class="wrap">
+ Guide: S. Ravikrishna, Assistant Professor, Department of EEE, PSG Institute of Technology and Applied Research. Statements are listed as submitted by faculty; scope may be refined with your mentor after allocation.
+</div></footer>
+
+<script>
+{
+const D={ps:'Power Systems and Smart Grid',re:'Renewable Energy and Microgrids',pe:'Power Electronics, Machines and Drives',ev:'Electric Vehicles and Batteries',fc:'Fuel Cell Systems',ci:'Control and Instrumentation',ai:'AI, IoT and Digital Twins',rb:'Robotics, Drones and Autonomous Systems',its:'Intelligent Transportation Systems'};
+const P=[
+['ps','AI-Based Intelligent Machine Commitment for Energy Optimisation'],
+['re','AI-Based Solar Panel Dust Analysis and Predictive Cleaning'],
+['ps','Optimal allocation of Distributed Generation for voltage stability and line loss minimization'],
+['ps','Data driven health monitoring of Overhead Transmission Line & Insulator'],
+['ps','AI-Driven Fault diagnostic Framework for Natural Fibre based High-voltage Insulators'],
+['ps','Smart-Grid: AI Data-center modeling and Energy-aware scheduling with IEEE 9-bus network'],
+['ps','Optimal placement of distributed generation and energy storage'],
+['ev','AI-Based Predictive Control of Bidirectional On-Board Chargers for Vehicle-to-Grid Applications'],
+['ai','TwinEdgeGrid: Edge Intelligence-Enabled Digital Twin Systems for Ubiquitous Meter Data Management in IoT-Enabled Smart Grid','Scope may be adjusted to the team.'],
+['ai','Twinning for Integrated Space–Air–Ground–Sea Networks: Goal-Oriented Semantic Twins for Multi-Domain Defence Applications','Scope may be adjusted to the team.'],
+['ai','OBD based Driver Behavior Identification and CO2 Avoidance calculation for Two Wheelers'],
+['rb','Design and Development of an Autonomous Underwater Vehicle for Marine Applications'],
+['ev','Edge-AI Based V2V–V2C Framework for EV Safety and Smart Charging'],
+['ai','Predictive maintenance for electrical system'],
+['ci','Kalman Filter Based Control Valve Stiction Estimation in Control Loop'],
+['ci','Design of Sliding Mode Control for Non-linear Systems'],
+['ci','Joint Probabilistic Data Association Filter (JPDAF) for Multi Target Tracking'],
+['ci','Control loop performance monitoring and assessment in Tennessee Eastman Process (TEP)'],
+['pe','Multi-Objective RL-Based Optimisation of Torque Ripple, Copper Loss and Efficiency in SRM; Fault-Tolerant Torque Control of SRM Using Reinforcement Learning'],
+['rb','Real-Time Latency Prediction and Compensation in Learning-Based Autonomous Driving Systems'],
+['pe','Design and Analysis of a DC–DC Converter for Fuel Cell Systems'],
+['pe','Design and Analysis of a DC–DC Converter for More Electric Aircraft Applications'],
+['ev','Design and development of a Bidirectional Wireless Power Transfer for Electric Vehicle Energy Systems'],
+['ev','Portable Regenerative Energy Storage System for Electric Vehicles'],
+['ci','A Mass-Balance-Residual-Guided Sensor-Drift Compensation Method for Digital-Twin-Assisted Predictive Control of a Two-Tank Process'],
+['re','A Disturbance-Severity-Triggered Adaptive Virtual-Inertia and Damping Method for Frequency Stabilization in a Renewable-Integrated Microgrid'],
+['pe','Condition monitoring of induction motors'],
+['pe','Torque ripple minimization in SRM'],
+['rb','Navigation in Autonomous Mobile robot'],
+['rb','Navigation in Unmanned Aerial Vehicle'],
+['ev','Digital Twin based Battery Management Systems'],
+['ci','Design and Development of Chemiresistive Sensors for automotive applications'],
+['fc','A Model-Based Framework for Sensor Integrated Intelligent Health Management of Proton Exchange Membrane Fuel Cell Systems'],
+['fc','Explainable AI-Driven Digital Twin for multi-sensor monitoring and fault diagnosis for PEM fuel cell systems'],
+['pe','AI-Based Fault-Tolerant Control of Multilevel Inverter-Fed Induction Motor Drive (or) Bidirectional DC–DC Converter for EV Charging and Regenerative Braking','Two options — pick one with your mentor.'],
+['pe','Adaptive Temperature Control of Power Electronic Converters (or) Smart Battery Management System with SOC and SOH Estimation','Two options — pick one with your mentor.'],
+['rb','AI based UAV motion planning and geofencing'],
+['rb','Fish prediction using underwater autonomous vehicle'],
+['rb','FPGA-Based Low-Power AI Accelerator for Real-Time Drone Navigation and Obstacle Avoidance'],
+['rb','FPGA-Based Intelligent Sensor Fusion and Real-Time Flight Stabilization System for Autonomous Drones','Full title to be confirmed.'],
+['its','Connected Traffic Control Unit — Junction Intelligence: Camera and Sensor-Fusion Traffic Density Estimation with a Fail-Safe Signal Actuator and TCU Board','Multi-semester project; hardware and embedded heavy.'],
+['its','Connected Traffic Control Unit — Corridor and V2X: DSRC-Coordinated Adaptive Signals with an Emergency-Vehicle Green Corridor (Simulation and Lab Model)','Multi-semester project; simulation and communication heavy.']
+].map((p,i)=>({id:'P'+String(i+1).padStart(2,'0'),d:p[0],t:p[1],n:p[2]||''}));
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let picks=[],team='',area='';
+try{const s=JSON.parse(localStorage.getItem('rps_prefs_v1'));if(s){picks=(s.picks||[]).filter(x=>byId[x]).slice(0,3);team=s.team||''}}catch(e){}
+const save=()=>{try{localStorage.setItem('rps_prefs_v1',JSON.stringify({picks,team}))}catch(e){}};
+
+$('team').innerHTML+=Array.from({length:17},(_,i)=>`<option value="${i+1}">Team ${i+1}</option>`).join('');$('team').value=team;
+const cnt=k=>P.filter(p=>p.d===k).length;
+$('chips').innerHTML=`<button class="chip" data-a="" aria-pressed="true">All areas (${P.length})</button>`+Object.entries(D).map(([k,v])=>`<button class="chip" data-a="${k}" aria-pressed="false">${v} (${cnt(k)})</button>`).join('');
+
+function list(){
+ const q=$('q').value.trim().toLowerCase();
+ const html=Object.entries(D).filter(([k])=>!area||area===k).map(([k,v])=>{
+  const items=P.filter(p=>p.d===k&&(!q||(p.t+' '+p.id+' '+v).toLowerCase().includes(q)));
+  if(!items.length)return '';
+  return `<h2 class="dom">${v}</h2><div class="grid">${items.map(p=>{const on=picks.includes(p.id);return `<article class="ps${on?' on':''}"><div class="id">${p.id}</div><div class="tt">${esc(p.t)}</div>${p.n?`<div class="nt">${esc(p.n)}</div>`:''}<button data-id="${p.id}" aria-pressed="${on}">${on?'Preference '+(picks.indexOf(p.id)+1)+' · remove':'Add to preferences'}</button></article>`}).join('')}</div>`}).join('');
+ $('list').innerHTML=html||'<p class="empty">No statements match that search.</p>';
+}
+function msg(){return `Team ${team||'?'} — research project preferences\n\n`+picks.map((id,i)=>`${i+1}. ${id} — ${byId[id].t}`).join('\n')+`\n\nTeam leader:`}
+function slip(){
+ $('picks').innerHTML=picks.length?picks.map((id,i)=>`<li><div><b>${id}</b> ${esc(byId[id].t.length>90?byId[id].t.slice(0,88)+'…':byId[id].t)}</div><div class="mv"><button data-up="${i}" aria-label="Move ${id} up" ${i?'':'disabled'}>↑</button><button data-dn="${i}" aria-label="Move ${id} down" ${i<picks.length-1?'':'disabled'}>↓</button><button data-rm="${id}" aria-label="Remove ${id}">✕</button></div></li>`).join(''):'';
+ const ready=team&&picks.length===3;
+ $('hint').textContent=!picks.length?'Tick three statements from the list.':picks.length<3?`Pick ${3-picks.length} more.`:!team?'Select your team number.':'Ready to send.';
+ const s=$('send');s.setAttribute('aria-disabled',String(!ready));
+ s.href=ready?`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent('ravikrishna@psgitech.ac.in')}&su=${encodeURIComponent('Team '+team+' — research project preferences')}&body=${encodeURIComponent(msg())}`:'#';
+ save();
+}
+$('list').addEventListener('click',e=>{const id=e.target.dataset.id;if(!id)return;if(picks.includes(id))picks=picks.filter(x=>x!==id);else if(picks.length<3)picks.push(id);else{$('hint').textContent='You already have three. Remove one first.';return}list();slip()});
+$('picks').addEventListener('click',e=>{const d=e.target.dataset;if(d.up){const i=+d.up;[picks[i-1],picks[i]]=[picks[i],picks[i-1]]}else if(d.dn){const i=+d.dn;[picks[i+1],picks[i]]=[picks[i],picks[i+1]]}else if(d.rm){picks=picks.filter(x=>x!==d.rm)}else return;list();slip()});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;area=b.dataset.a;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));list()});
+$('q').addEventListener('input',list);
+$('team').addEventListener('change',e=>{team=e.target.value;slip()});
+$('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(msg());e.target.textContent='Copied'}catch(err){e.target.textContent='Copy failed — select the list and copy by hand'}});
+list();slip();
+}
+</script>
+</body>
+</html>
